@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdif-risk-screen"
+version = "0.1.0"
+description = "SDIF Risk Screen open core scoring engine for wallets, tokens and smart contracts"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+sdif-risk-screen = "sdif_risk_screen.cli:main"
+
+[tool.setuptools]
+packages = ["sdif_risk_screen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+{
+  "type": "address",
+  "subject": "example wallet",
+  "features": {
+    "funded_only_by_regulated_custodian": true,
+    "regulated_exchange_inflow_share": 1,
+    "tx_count": 2,
+    "address_age_days": 12,
+    "history_coverage": 1,
+    "evidence": {
+      "funded_only_regulated": [
+        "examplehash1",
+        "examplehash2"
+      ]
+    }
+  }
+}
