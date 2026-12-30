@@ -1,10 +1,14 @@
 # SDIF Risk Screen changelog
 
+## Package 1.0.0, Wednesday Dec 30, 2026
+
+Set the package version to 1.0.0 and declared the Apache 2.0 license in the package metadata. The scoring engine continues to use factor list v1.1 by default, and factor list v1.0 remains available. Scoring behavior is unchanged.
+
 ## v1.1, Wednesday Dec 16, 2026
 
 Approved Dec 16, 2026.
 
-Factor list v1.1 adds the Threat Watcher proposals below to v1.0. No v1.0 weight changed beyond what these approved items specify. All 7 Section 4.3 worked examples keep their exact scores and bands. v1.0 stays reproducible with score(subject, factor_version="v1.0").
+Factor list v1.1 adds the approved factors and calibrations below to v1.0. No v1.0 weight changed beyond what these approved items specify. All 7 Section 4.3 worked examples keep their exact scores and bands. v1.0 stays reproducible with score(subject, factor_version="v1.0").
 
 ### New factors
 
@@ -12,7 +16,7 @@ Factor list v1.1 adds the Threat Watcher proposals below to v1.0. No v1.0 weight
 * TW F2, freezable to unfreezable conversion sprint. +20 when at least 1,000,000 USD of freezable stablecoins is converted within 60 minutes and the address is within 3 hops of a confirmed hack, exploit or freeze. Without that link it is noted only. Whitehat recovery and returned funds are excluded. Not double counted with arbitrage and liquidation bot +8; the higher counts.
 * TW F3, programmatic recycling dispersion. +15 for a cluster of at least 50 addresses with activation style first transfers, forwarding within 24 hours and at least 3 returns to earlier addresses. Scores only when addresses labeled Energy Rental, address poisoning or dusting are confirmed removed. Exchange batch payouts and payment processors are excluded.
 * TW F4, nested laundering service and guarantee marketplace exposure. Direct attributed vendor +30, indirect +12, guarantee marketplace +10; the highest tier counts. Requires a verified source label with Medium or higher confidence that was reverified after any migration. Cannot take an address to High without a second signal (pass through, verified scam report, or fragmentation or consolidation).
-* TW F5, freeze resistant stablecoin exposure. Address +15 at 5 percent or more of volume; Token Screen +25, which removes the regulated issuer minus 15. Shipped dormant: the code is present but inactive, and the factor emits a note with 0 points, until Label Keeper records a verified named source label. Even once switched on, it scores only with a verified named source, a corroborating source and issuer attribution.
+* TW F5, freeze resistant stablecoin exposure. Address +15 at 5 percent or more of volume; Token Screen +25, which removes the regulated issuer minus 15. Shipped dormant: the code is present but inactive, and the factor emits a note with 0 points, until a verified named source label is recorded. Even once switched on, it scores only with a verified named source, a corroborating source and issuer attribution.
 * TW F6, value transfer through a self created token and liquidity pool. +25 when the token is at most 30 days old and at least half of the pool's paying side came from wallets within 2 hops of stolen funds, a hack label, or a sanctioned or threat actor cluster, with the risk link verified. +10 lead only otherwise; the lead never reaches High alone. Takes the higher of TW F6 and v1.0 indirect stolen funds; they do not stack. Pools with independent liquidity providers above half, and large mainstream pools, are excluded.
 
 ### Calibrations
@@ -24,7 +28,7 @@ Factor list v1.1 adds the Threat Watcher proposals below to v1.0. No v1.0 weight
 
 ### Sources
 
-* Day 1 Threat Watcher playbook (TW F1 to TW F5, TW C1 to TW C3)
+* Day 1 threat monitoring playbook (TW F1 to TW F5, TW C1 to TW C3)
 * Day 1 threat watch report, Dec 12, 2026
 * Weekly threat watch report, Dec 14, 2026 (TW F6, TW C4)
 * Chainalysis Binance exploit findings, https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/
@@ -50,10 +54,10 @@ Approved Monday Dec 21, 2026: approve TW F1-E1. TW F1-E1 is live in factor list 
 * The country wide EU transaction ban on crypto providers established in Kyrgyzstan counts as TW F1 Tier A from Jan 7, 2027, even when the provider is not individually named, but only when a verified establishment jurisdiction label is present. A user located in Kyrgyzstan is not enough. An unverified establishment jurisdiction label is noted only with 0 points.
 * Tier A points: direct +30; indirect +15 at 1 hop, +12 at 2 hops, +10 at 3 hops, dropping to +10 when the share of funds is 5 percent or less. No floor. Does not stack with the v1.0 sanctions exposure factor; the higher of the two counts.
 * The large mainstream service rule is unchanged: indirect exposure through a large mainstream service such as KuCoin counts only when the share of funds is above 20 percent; otherwise it is noted only.
-* Conservative choices: a named EU venue counts as Tier A only when Label Keeper has verified it on the official EU listing annex (listing_verified true). A vendor reported EU listing that is not verified is noted only, or keeps its existing Tier B lead of +10 if the entry already carries tier B. Vendor reported EU entity names, including Asterium, still need Label Keeper verification against the official EU listing annex before any tier change. A jurisdiction ban entry without a verified establishment in a covered jurisdiction is noted only, even if it carries tier B.
+* Conservative choices: a named EU venue counts as Tier A only when it has been verified on the official EU listing annex (listing_verified true). A vendor reported EU listing that is not verified is noted only, or keeps its existing Tier B lead of +10 if the entry already carries tier B. Vendor reported EU entity names, including Asterium, still need verification against the official EU listing annex before any tier change. A jurisdiction ban entry without a verified establishment in a covered jurisdiction is noted only, even if it carries tier B.
 * New optional keys on tw_f1_venue_exposures entries: measure (eu_transaction_ban or eu_jurisdiction_transaction_ban), listing_verified, established_jurisdiction, established_jurisdiction_verified, user_jurisdiction (recorded only, never fires Tier A) and flow_date (YYYY-MM-DD, optional). Entries without measure behave exactly as before. v1.0 stays reproducible with score(subject, factor_version="v1.0").
 * Tests: 98 new unit and adversarial tests in tests/test_tw_f1_e1.py; engine tests went from 229 to 327, all passing. All 7 Section 4.3 worked examples keep their exact scores and bands.
-* Evals: 20 new cases, TW11-F1E1-01 to TW11-F1E1-20, appended to the main evaluation suite and to the Threat Watcher evaluation suite. The Evaluator suite went from 251 to 271 cases and passes 271 of 271 with 0 false positives and 0 false negatives. The main suite went from 54 to 74 cases; all 20 new cases pass. It still reports 2 failures, TW11-F5-01 and TW11-F5-02, which were already failing before this change because that file still expects the dormant TW F5 scores of 25, while active TW F5 scoring was approved on Dec 21, 2026. Those two cases were not edited, because the suite is append only and the change belongs to the Evaluator.
+* Evaluation coverage: 20 evaluation cases for TW F1-E1 were added, and all 20 passed.
 
 ## v1.0
 

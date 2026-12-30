@@ -4,4 +4,4 @@ from .scoring import (FACTOR_VERSION, AddressFeatures, TokenFeatures, ScoreResul
 
 __all__ = ["FACTOR_VERSION", "AddressFeatures", "TokenFeatures", "ScoreResult", "Flag", "Override",
            "score", "score_address", "score_token", "band_for", "confidence_for"]
-__version__ = "0.1.0"
+__version__ = "1.0.0"
